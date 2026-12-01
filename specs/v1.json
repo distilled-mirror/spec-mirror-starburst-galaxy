@@ -12432,7 +12432,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Return a paginated list of Data Domains\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "description": "Return a paginated list of Data Domains",
         "operationId": "listDataDomain",
         "parameters": [
           {
@@ -12513,7 +12513,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Create a Data Domain\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "description": "Create a Data Domain",
         "operationId": "createDataDomain",
         "parameters": [],
         "requestBody": {
@@ -12595,7 +12595,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Get Data Domain by id\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "description": "Get Data Domain by id",
         "operationId": "getDataDomain",
         "parameters": [
           {
@@ -12665,7 +12665,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Delete a Data Domain\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "description": "Delete a Data Domain",
         "operationId": "deleteDataDomain",
         "parameters": [
           {
@@ -12738,7 +12738,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Update a Data Domain\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
+        "description": "Update a Data Domain\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
         "operationId": "patchUpdateDataDomain",
         "parameters": [
           {
@@ -12830,7 +12830,7 @@
         "tags": [
           "DataDomain Service"
         ],
-        "description": "Reassign a set of data products into this data domain\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
+        "description": "Reassign a set of data products into this data domain\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
         "operationId": "patchUpdateDataDomainDataProductsReassignment",
         "parameters": [
           {
@@ -25517,7 +25517,8 @@
           "CreateExternalMcpServer",
           "UseExternalMcpServer",
           "CreateAgentPersona",
-          "UseAgentPersona"
+          "UseAgentPersona",
+          "ManageMcpServer"
         ],
         "x-tags": [
           "Model Definitions"
