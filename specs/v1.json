@@ -17185,6 +17185,11 @@
                 "type": "string",
                 "description": "Cassandra password"
               },
+              "tlsEnabled": {
+                "type": "boolean",
+                "description": "Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections.",
+                "nullable": false
+              },
               "sshTunnelId": {
                 "type": "string",
                 "description": "SSH tunnel identifier"
@@ -17310,6 +17315,11 @@
               "password": {
                 "type": "string",
                 "description": "Cassandra password"
+              },
+              "tlsEnabled": {
+                "type": "boolean",
+                "description": "Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections.",
+                "nullable": false
               },
               "sshTunnelId": {
                 "type": "string",
@@ -18090,6 +18100,11 @@
               "password": {
                 "type": "string",
                 "description": "Cassandra password"
+              },
+              "tlsEnabled": {
+                "type": "boolean",
+                "description": "Use TLS for Cassandra connections. Defaults to true for direct connections and false for SSH tunnel connections.",
+                "nullable": false
               },
               "sshTunnelId": {
                 "type": "string",
