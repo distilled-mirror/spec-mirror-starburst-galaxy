@@ -18924,7 +18924,6 @@
       "CreateOpenSearchCatalogRequest": {
         "required": [
           "authType",
-          "endpoint",
           "name",
           "readOnly"
         ],
@@ -18952,7 +18951,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "OpenSearch cluster endpoint"
+            "description": "OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "port": {
             "format": "int32",
@@ -18963,6 +18962,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           }
         },
         "description": "Create a new OpenSearch catalog",
@@ -19195,7 +19198,6 @@
       "CreateRedshiftCatalogRequest": {
         "required": [
           "authType",
-          "endpoint",
           "name",
           "readOnly"
         ],
@@ -19220,7 +19222,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "Redshift cluster endpoint"
+            "description": "Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "authType": {
             "type": "string"
@@ -19228,6 +19230,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           }
         },
         "description": "Create a new Redshift catalog",
@@ -24048,7 +24054,6 @@
         "required": [
           "authType",
           "catalogId",
-          "endpoint",
           "name",
           "readOnly",
           "syncToken"
@@ -24085,7 +24090,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "OpenSearch cluster endpoint"
+            "description": "OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "port": {
             "format": "int32",
@@ -24096,6 +24101,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           },
           "tags": {
             "type": "array",
@@ -24241,7 +24250,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "OpenSearch cluster endpoint"
+            "description": "OpenSearch cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "port": {
             "format": "int32",
@@ -24252,6 +24261,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           }
         },
         "description": "A catalog connecting to OpenSearch",
@@ -25561,7 +25574,6 @@
         "required": [
           "authType",
           "catalogId",
-          "endpoint",
           "name",
           "readOnly",
           "syncToken"
@@ -25595,7 +25607,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "Redshift cluster endpoint"
+            "description": "Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "authType": {
             "type": "string"
@@ -25603,6 +25615,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           },
           "tags": {
             "type": "array",
@@ -25720,7 +25736,7 @@
           },
           "endpoint": {
             "type": "string",
-            "description": "Redshift cluster endpoint"
+            "description": "Redshift cluster endpoint. Exactly one of endpoint or privateLinkId must be provided."
           },
           "authType": {
             "type": "string"
@@ -25728,6 +25744,10 @@
           "sshTunnelId": {
             "type": "string",
             "description": "SSH tunnel identifier"
+          },
+          "privateLinkId": {
+            "type": "string",
+            "description": "PrivateLink identifier. Exactly one of endpoint or privateLinkId must be provided."
           }
         },
         "description": "A catalog connecting to AWS Redshift",
