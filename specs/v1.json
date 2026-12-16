@@ -789,7 +789,7 @@
         "tags": [
           "User Service"
         ],
-        "description": "Update user role grants and default role\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
+        "description": "Update user email, role grants and default role\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
         "operationId": "patchUpdateUser",
         "parameters": [
           {
@@ -2278,6 +2278,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -2430,6 +2443,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -2584,6 +2610,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -2736,6 +2775,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -2890,6 +2942,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -3042,6 +3107,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -3196,6 +3274,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -3348,6 +3439,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -3502,6 +3606,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -3655,6 +3772,19 @@
               "type": "integer",
               "nullable": false
             }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         ],
         "responses": {
@@ -3807,6 +3937,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -6435,6 +6578,19 @@
               "format": "int32",
               "type": "integer",
               "nullable": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "description": "Return only catalogs that have all of these tags. Repeat the parameter for each tag, for example tag=tenant.acme&tag=dr.enabled. Each value is a full tag name, matched exactly. At most 10 values.",
+            "required": false,
+            "explode": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -28891,9 +29047,13 @@
             "items": {
               "$ref": "#/components/schemas/UpdateRoleGrantPatch"
             }
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address. Changing it keeps the user's id, roles and history"
           }
         },
-        "description": "Update user role grants and default role",
+        "description": "Update user email, role grants and default role",
         "x-tags": [
           "Model Definitions"
         ]
