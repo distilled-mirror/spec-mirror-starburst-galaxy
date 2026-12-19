@@ -103,6 +103,10 @@
       "description": "Operations on file ingest sources"
     },
     {
+      "name": "SchemaRegistry Service",
+      "description": "Operations on schema registries"
+    },
+    {
       "name": "Data Quality Service",
       "description": "CRUD API for Data Quality checks - create, read, update, delete, and trigger data quality checks evaluations"
     },
@@ -15970,6 +15974,689 @@
         }
       }
     },
+    "/public/api/v1/schemaRegistry": {
+      "get": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Returns all schema registries in your account\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "listSchemaRegistry",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "pageToken",
+            "description": "Pagination token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Page size or 0 for default (current maximum is 100)",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer",
+              "nullable": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSchemaRegistry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Create a schema registry\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "createSchemaRegistry",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "validateOnly",
+            "description": "If true validate only without taking any action",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": false
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewSchemaRegistry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaRegistry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFoundError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ApiAlreadyExists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exists"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "FailedPrecondition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedPrecondition"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "ResourceExhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceExhausted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/api/v1/schemaRegistry/{schemaRegistryId}": {
+      "get": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Returns a single schema registry\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "getSchemaRegistry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schemaRegistryId",
+            "description": "- A schema registry that Avro transform live tables use to decode records\n- This parameter can be looked up using `name` instead of its Id. Use `name=value` instead of an Id to lookup/search using the `value`. `value` must be encoded ([see RFC](https://www.rfc-editor.org/rfc/rfc3986#section-2.2) including `=`)\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaRegistry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Deletes a schema registry\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "deleteSchemaRegistry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schemaRegistryId",
+            "description": "- A schema registry that Avro transform live tables use to decode records\n- This parameter can be looked up using `name` instead of its Id. Use `name=value` instead of an Id to lookup/search using the `value`. `value` must be encoded ([see RFC](https://www.rfc-editor.org/rfc/rfc3986#section-2.2) including `=`)\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "FailedPrecondition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedPrecondition"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Update a schema registry\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.\n\nOnly include fields you wish to update. Missing or unrecognized fields are ignored.",
+        "operationId": "patchUpdateSchemaRegistry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schemaRegistryId",
+            "description": "- A schema registry that Avro transform live tables use to decode records\n- This parameter can be looked up using `name` instead of its Id. Use `name=value` instead of an Id to lookup/search using the `value`. `value` must be encoded ([see RFC](https://www.rfc-editor.org/rfc/rfc3986#section-2.2) including `=`)\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "validateOnly",
+            "description": "If true validate only without taking any action",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": false
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SchemaRegistryUpdatePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaRegistry"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ApiAlreadyExists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exists"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "FailedPrecondition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedPrecondition"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "ResourceExhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceExhausted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/api/v1/schemaRegistry/{schemaRegistryId}/schemaRegistrySubject": {
+      "get": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Returns the subjects of a schema registry\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "listSchemaRegistrySchemaRegistrySubject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schemaRegistryId",
+            "description": "- A schema registry that Avro transform live tables use to decode records\n- This parameter can be looked up using `name` instead of its Id. Use `name=value` instead of an Id to lookup/search using the `value`. `value` must be encoded ([see RFC](https://www.rfc-editor.org/rfc/rfc3986#section-2.2) including `=`)\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageToken",
+            "description": "Pagination token",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pageSize",
+            "description": "Page size or 0 for default (current maximum is 100)",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "type": "integer",
+              "nullable": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSchemaRegistrySubject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Aborted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aborted"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "FailedPrecondition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedPrecondition"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "ResourceExhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceExhausted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/api/v1/schemaRegistry/{schemaRegistryId}/validate": {
+      "get": {
+        "tags": [
+          "SchemaRegistry Service"
+        ],
+        "description": "Tests the connection to a schema registry using its stored credentials\n\n**BETA API:** This API is subject to incompatible changes, or even removal, in the future.",
+        "operationId": "validateSchemaRegistry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "schemaRegistryId",
+            "description": "- A schema registry that Avro transform live tables use to decode records\n- This parameter can be looked up using `name` instead of its Id. Use `name=value` instead of an Id to lookup/search using the `value`. `value` must be encoded ([see RFC](https://www.rfc-editor.org/rfc/rfc3986#section-2.2) including `=`)\n",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchemaRegistryValidationResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ApiBadRequest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequest"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ApiUnauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unauthorized"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ApiForbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Forbidden"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "ApiNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotFound"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Aborted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Aborted"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "FailedPrecondition",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FailedPrecondition"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "ResourceExhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceExhausted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/public/api/v1/dataQualityCheck": {
       "get": {
         "tags": [
@@ -23517,6 +24204,40 @@
           "Model Definitions"
         ]
       },
+      "NewSchemaRegistry": {
+        "required": [
+          "accessKey",
+          "name",
+          "secretKey",
+          "url"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description"
+          },
+          "url": {
+            "type": "string",
+            "description": "Schema registry URL"
+          },
+          "accessKey": {
+            "type": "string",
+            "description": "Access key used to authenticate with the schema registry"
+          },
+          "secretKey": {
+            "type": "string",
+            "description": "Secret key used to authenticate with the schema registry. It is never returned by the API"
+          }
+        },
+        "description": "Info for creating a new schema registry",
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
       "NewTypeProperties": {
         "required": [
           "typeKey"
@@ -25033,6 +25754,42 @@
             "description": "A page of results.",
             "items": {
               "$ref": "#/components/schemas/SchemaDiscovery"
+            }
+          }
+        },
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "PaginatedSchemaRegistry": {
+        "properties": {
+          "nextPageToken": {
+            "type": "string",
+            "description": "The next page token to use or \"\" if there are no more pages."
+          },
+          "result": {
+            "type": "array",
+            "description": "A page of results.",
+            "items": {
+              "$ref": "#/components/schemas/SchemaRegistry"
+            }
+          }
+        },
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "PaginatedSchemaRegistrySubject": {
+        "properties": {
+          "nextPageToken": {
+            "type": "string",
+            "description": "The next page token to use or \"\" if there are no more pages."
+          },
+          "result": {
+            "type": "array",
+            "description": "A page of results.",
+            "items": {
+              "$ref": "#/components/schemas/SchemaRegistrySubject"
             }
           }
         },
@@ -26988,6 +27745,117 @@
           "ApplySuccess",
           "Deprecated"
         ],
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "SchemaRegistry": {
+        "required": [
+          "name",
+          "schemaRegistryId",
+          "syncToken",
+          "url"
+        ],
+        "properties": {
+          "syncToken": {
+            "type": "string",
+            "description": "Used to ensure consistency for resource updates. A syncToken that is returned\nfrom the server is valid until the resource is updated when a new syncToken will\nbe generated. Only the latest version of the object is maintained.\n (read only)"
+          },
+          "schemaRegistryId": {
+            "type": "string",
+            "description": "Schema registry ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "Schema registry name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Schema registry description"
+          },
+          "url": {
+            "type": "string",
+            "description": "Schema registry URL"
+          },
+          "accessKey": {
+            "type": "string",
+            "description": "Access key used to authenticate with the schema registry"
+          }
+        },
+        "description": "A schema registry that Avro transform live tables use to decode records",
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "SchemaRegistrySubject": {
+        "required": [
+          "subjectName"
+        ],
+        "properties": {
+          "subjectName": {
+            "type": "string",
+            "description": "Subject name, which an Avro transform live table refers to (read only)"
+          }
+        },
+        "description": "A subject registered in a schema registry (read only)",
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "SchemaRegistryUpdatePatch": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "New name"
+          },
+          "description": {
+            "type": "string",
+            "description": "New description"
+          },
+          "accessKey": {
+            "type": "string",
+            "description": "New access key. A secret key must be provided together with a different access key"
+          },
+          "secretKey": {
+            "type": "string",
+            "description": "New secret key. Providing it replaces the credentials and verifies the connection to the schema registry"
+          }
+        },
+        "description": "Info for updating a schema registry",
+        "x-tags": [
+          "Model Definitions"
+        ]
+      },
+      "SchemaRegistryValidationResult": {
+        "required": [
+          "errorMessages",
+          "validationSuccessful",
+          "warningMessages"
+        ],
+        "properties": {
+          "validationSuccessful": {
+            "type": "boolean",
+            "description": "Is the schema registry reachable with its stored credentials (read only)",
+            "nullable": false
+          },
+          "errorMessages": {
+            "type": "array",
+            "description": "Errors found in the validation process (read only)",
+            "items": {
+              "type": "string",
+              "description": "Errors found in the validation process (read only)"
+            }
+          },
+          "warningMessages": {
+            "type": "array",
+            "description": "Warnings found in the validation process (read only)",
+            "items": {
+              "type": "string",
+              "description": "Warnings found in the validation process (read only)"
+            }
+          }
+        },
+        "description": "Results of running validation on a schema registry (read only)",
         "x-tags": [
           "Model Definitions"
         ]
@@ -29532,6 +30400,7 @@
         "LiveTable Service",
         "KafkaIngestSource Service",
         "FileIngestSource Service",
+        "SchemaRegistry Service",
         "Data Quality Service",
         "Data Quality Schedule Service"
       ]
