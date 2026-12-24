@@ -21870,7 +21870,8 @@
           "Policy",
           "RowFilter",
           "DataProduct",
-          "DataDomain"
+          "DataDomain",
+          "ContextConnection"
         ],
         "x-tags": [
           "Model Definitions"
